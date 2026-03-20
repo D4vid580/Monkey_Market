@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin {% endblock %}
+
+{% block nav %}
+    <a href="/">Inicio</a>
+{% endblock  %}
+
+    {% with mensajes=get_flashed_messages(with_categories=true) %}
+        {% for categoria,mensaje in mensajes %}
+            <div class="alerta-{{categoria}}">{{mensaje}}</div>
+        {% endfor %}
+    {% endwith %}
+
+{% block main %}
+    <div class="table">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Cedula</th>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Accion</th>
+            </tr>
+            {% if usuarios %} 
+                {% for e in usuarios %}
+                    <tr>
+                            <td>{{e.id}}</td>
+                            <td>{{e.cedula}}</td>
+                            <td>{{e.nombre}}</td>
+                            <td>{{e.edad}}</td>
+                            <td>{{e.correo}}</td>
+                            
+                            <!-- Cambiar rol -->
+                            <td>
+                                <form method="POST" action="admin/rol/{{e.id}}">
+                                    <select name="rol">
+                                        <option value="cliente">Cliente</option>
+                                        <option value="cajero">Cajero</option>
+                                        <option value="admin">Administrador</option>
+                                    </select>
+                                    <button type="submit">Cambiar rol</button>
+                                </form>
+                            </td>
+                            
+                            <td>
+                                <!-- Actualizar -->
+                                <a href="admin/actualizar/{{e.id}}">Actualizar</a> |
+                                <!-- Eliminar -->
+                                <a href="admin/eliminar/{{e.id}}">Eliminar</a>
+                            </td>
+                    </tr>
+                {% endfor %} 
+            {% else %}
+                <p>No hay usuarios</p>
+            {% endif %}
+            
+        </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Mi Carrito{% endblock %}
+
+{% block main %}
+<div class="carrito-container">
+    <h2>🛒 Mi Carrito</h2>
+
+    {% with mensajes=get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <div class="alerta-{{ categoria }}">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if carrito %}
+    <table class="carrito-tabla">
+        <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th>Eliminar</th>
+        </tr>
+        {% for item in carrito %}
+        <tr>
+            <td>{{ item.nombre }}</td>
+            <td>Gs. {{ item.precio }}</td>
+            <td>{{ item.cantidad }}</td>
+            <td>Gs. {{ item.subtotal }}</td>
+            <td>
+                <form method="POST" action="/carrito/eliminar/{{ item.id }}">
+                    <button type="submit" class="btn-eliminar">🗑</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="carrito-total">
+        <h3>Total: Gs. {{ total }}</h3>
+    </div>
+
+    <div class="carrito-acciones">
+        <form method="POST" action="/carrito/vaciar">
+            <button type="submit" class="btn-vaciar">🗑 Vaciar carrito</button>
+        </form>
+        <a href="/pago" class="btn-comprar">✅ Confirmar compra</a>
+    </div>
+
+    {% else %}
+        <div class="sin-productos">
+            <h3>Tu carrito está vacío 😥</h3>
+            <a href="/tienda">Ir a la tienda</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

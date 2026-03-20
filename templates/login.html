@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio Sesión {% endblock %}
+
+{% block nav %}
+    <a  href="/">Monkey Market 🐒</a>
+    <div class="nav-link">
+        <a href="/nosotros">Nosotros 📲</a>
+        <a href="/colaboradores">Colaboradores</a>
+        <a href="/tienda">Tienda 🛒</a>
+        <a href="/login" class="sesion">Inicio Sesión</a>
+    </div>
+{% endblock  %}
+
+{% block main %}
+<!-- Obtiene todos los 'flash' que hay en app y los guarda en la variable 'mensajes' -->
+{% with mensajes=get_flashed_messages(with_categories=true) %} <!--el true quiere decir que tambien llame a las categorias ('succes','error', etc.) -->
+    {% for categorias,mensaje in mensajes %}
+        <div class="alerta-{{ categorias }}">{{mensaje}}</div>
+    {% endfor %}
+{% endwith %}
+    <div class="content-main">
+        <div class="items-main">
+            <p class="main-register">Iniciá sesión o <a href="/register">Crea una cuenta</a></p>
+
+            <form method="POST" action="/login" >
+                <label>Correo: </label>
+                <input type="email" name="correo" placeholder="tunombre@noseque.com">
+
+                <label>Contraseña</label>
+                <input type="password" name="contrasenia" >
+
+                <button type="submit">{{ accion }}</button>
+            </form>
+        </div>
+        <img class="monkey" src="{{url_for('static',filename='img/el_monkey_3.png')}}" alt="">
+    </div>
+{% endblock %}

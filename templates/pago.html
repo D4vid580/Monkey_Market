@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar compra{% endblock %}
+
+{% block main %}
+<div class="checkout-container">
+    <h2>✅ Confirmar compra</h2>
+
+    {% with mensajes=get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <div class="alerta-{{ categoria }}">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Resumen del carrito -->
+    <div class="checkout-resumen">
+        <h3>Resumen del pedido</h3>
+        <table class="carrito-tabla">
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+            </tr>
+            {% for item in carrito %}
+            <tr>
+                <td>{{ item.nombre }}</td>
+                <td>{{ item.cantidad }}</td>
+                <td>Gs. {{ item.precio }}</td>
+                <td>Gs. {{ item.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <div class="carrito-total">
+            <h3>Total: Gs. {{ total }}</h3>
+        </div>
+    </div>
+
+    <!-- Formulario de entrega -->
+    <form method="POST" action="/pago/pagar" class="checkout-form">
+        <label>Dirección de entrega:</label>
+        <input type="text" name="direccion"
+               placeholder="Ej: Calle Principal 123, Capiatá"
+               required>
+        <button type="submit" class="btn-pagar">💳 Confirmar y pagar</button>
+        <a href="/carrito" class="btn-volver">← Volver al carrito</a>
+    </form>
+</div>
+{% endblock %}

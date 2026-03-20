@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Tienda — Monkey Market{% endblock %}
+
+{% block nav %}
+
+{% endblock %}
+
+{% block main %}
+
+{% with mensajes=get_flashed_messages(with_categories=true) %}
+    {% for categoria, mensaje in mensajes %}
+        <div class="alerta-{{ categoria }}">{{ mensaje }}</div>
+    {% endfor %}
+{% endwith %}
+
+
+<div class="tienda-container">
+
+    <!-- Sidebar filtros -->
+    <aside class="filtros">
+        <h3>Filtros</h3>
+        <form method="GET" action="/tienda">
+
+            <div class="filtro-seccion">
+                <label class="filtro-titulo">Categorías</label>
+                <select name="categoria">
+                    <option value="">Todas</option>
+                    {% for cat in categorias %}
+                        <option value="{{ cat.id }}"
+                            {% if categoria_filtro == cat.id|string %}selected{% endif %}>
+                            {{ cat.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filtro-seccion">
+                <label class="filtro-titulo">Ordenar por precio</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="orden" value="menor"
+                            {% if orden == 'menor' %}checked{% endif %}>
+                        Menor precio
+                    </label>
+                    <label>
+                        <input type="radio" name="orden" value="mayor"
+                            {% if orden == 'mayor' %}checked{% endif %}>
+                        Mayor precio
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-filtrar">Aplicar filtros</button>
+            <a href="/tienda" class="btn-limpiar">Limpiar</a>
+
+        </form>
+    </aside>
+
+    <!-- Productos -->
+    <div class="productos-seccion">
+        <h2>Productos
+            <span class="total-productos">{{ productos|length }} resultado(s)</span>
+        </h2>
+
+        {% if productos %}
+            <div class="productos-grid">
+                {% for prod in productos %}
+                <div class="card-producto">
+                    {% if prod.imagen %}
+                        {% if prod.imagen.startswith('http') %}
+                            <img src="{{ prod.imagen }}" alt="{{ prod.nombre }}">
+                         {% else %}
+                            <img src="{{ url_for('static', filename='img/' + prod.imagen) }}" alt="{{ prod.nombre }}">
+                        {% endif %}
+                    {% endif %}
+                    <div class="card-info">
+                        <p class="card-nombre">{{ prod.nombre }}</p>
+                        <p class="card-precio">Gs. {{ prod.precio }}</p>
+                        <p class="card-stock">Stock: {{ prod.stock }}</p>
+                        {% if prod.stock > 0 %}
+                            <form method="POST" action="/carrito/agregar/{{ prod.id }}">
+                                <input type="hidden" name="cantidad" value="1">
+                                <button type="submit" class="btn-agregar">🛒 Agregar</button>
+                            </form>
+                        {% else %}
+                            <button class="btn-sin-stock" disabled>Sin stock ❌</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="sin-productos">
+                <h3>No hay productos 😥</h3>
+                <p>Intentá con otro filtro</p>
+                <a href="/tienda">Ver todos</a>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

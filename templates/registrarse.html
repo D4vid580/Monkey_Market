@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrarse {% endblock %}
+
+{% block nav %}
+
+{% endblock  %}
+
+{% block main %}
+<div class="register-content-main">
+    <div class="register-items-main">
+        {% with mensajes=get_flashed_messages(with_categories=true) %}
+            {% for categoria,mensaje in mensajes %}
+                <div class="alerta-{{categoria}}">{{mensaje}}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <h1>¡Bienvenido a Monkey Market!</h1>
+
+        <form method="POST" action="{% if usuario %}/admin/actualizar/{{usuario.id}} {% else %} /register  {% endif %}">
+            <label>Cédula:</label>
+            <input type="number" name="cedula" value="{{usuario.cedula if usuario else ''}}"  placeholder="Ej: 7983476" >
+
+            <label>Nombre:</label>
+            <input type="Text" name="nombre" value="{{usuario.nombre if usuario else ''}}" placeholder="Ej: David Ledesma">
+
+            <label>Edad:</label>
+            <input type="number" value="{{usuario.edad if usuario else ''}}" name="edad" placeholder="Ej: 47">
+
+            <label>Correo:</label>
+            <input type="email" value="{{usuario.correo if usuario else ''}}" name="correo" placeholder="Ej: tunombre@correo.com">
+
+            <label>Contraseña:</label>
+            <input type="password" value="{{usuario.contrasenia if usuario else ''}}" name="contrasenia" placeholder="Ej: 12345_miGatito">
+
+    
+            <button type="submit">{{accion}}</button>
+        </form>
+    </div>
+    <img class="monkey" src="{{url_for('static',filename='img/el_monkey_3.png')}}" alt="">
+</div>
+{% endblock %}

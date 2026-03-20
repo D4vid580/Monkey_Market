@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Document {%endblock%}</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='style2.css')}}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia&effect=fire">
+
+</head>
+<body>
+    <nav>
+        <a href="/">Monkey Market 🐒</a>
+        <div class="nav-link">
+        <a href="/">Inicio</a>
+        <a href="/tienda">Tienda 🛒</a>
+
+        {% if session.get('nombre') %}
+            <!-- Usuario logueado - dropdown -->
+            <div class="dropdown">
+                <button class="dropdown-btn">👤 {{ session['nombre'] }} ▾</button>
+                <div class="dropdown-menu">
+                    <a href="/carrito">🛒 Mi carrito</a>
+
+                    <hr style="border-color: #F09595; margin: 4px 0;">
+                    <a href="/logout" style="color: #E24B4A;">🚪 Cerrar sesión</a>
+                </div>
+            </div>
+        {% else %}
+            <!-- No logueado -->
+            <a href="/login" class="sesion">Inicio Sesión</a>
+        {% endif %}
+    </div>
+    </nav>
+    
+    <main>
+        {%block main%} {%endblock%}
+    </main>
+
+</body>
+</html>

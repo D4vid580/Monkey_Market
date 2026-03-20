@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Factura #{{ id_pago }}{% endblock %}
+
+{% block main %}
+<div class="factura-container">
+
+    <!-- Encabezado -->
+    <div class="factura-header">
+        <h1>🐒 Monkey Market</h1>
+        <p>El mejor supermercado online de Paraguay</p>
+    </div>
+
+    <!-- Datos de la factura -->
+    <div class="factura-datos">
+        <div>
+            <p><strong>Factura N°:</strong> {{ id_pago }}</p>
+            <p><strong>Fecha:</strong> {{ items[0].fecha_registro }}</p>
+            <p><strong>Estado:</strong>
+                <span class="estado-pagado">{{ items[0].estado_pago }}</span>
+            </p>
+        </div>
+        <div>
+            <p><strong>Cliente:</strong> {{ items[0].nombre_cliente }}</p>
+            <p><strong>Correo:</strong> {{ items[0].correo }}</p>
+            <p><strong>Dirección:</strong> {{ items[0].direccion_cliente }}</p>
+        </div>
+    </div>
+
+    <!-- Detalle de productos -->
+    <table class="factura-tabla">
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio unitario</th>
+            <th>Subtotal</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.nombre_producto }}</td>
+            <td>{{ item.cantidad }}</td>
+            <td>Gs. {{ item.precio_unitario }}</td>
+            <td>Gs. {{ item.sub_total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Total -->
+    <div class="factura-total">
+        <h2>Total pagado: Gs. {{ items[0].total_a_pagar }}</h2>
+    </div>
+
+    <!-- Mensaje -->
+    <div class="factura-mensaje">
+        <h3>✅ ¡Pago correcto! Gracias por tu compra 🐒</h3>
+        <p>Tu pedido será entregado a la brevedad en {{ items[0].direccion_cliente }}</p>
+    </div>
+
+    <div class="factura-acciones">
+        <a href="/tienda" class="btn-comprar">🛒 Seguir comprando</a>
+        <button onclick="window.print()" class="btn-imprimir">🖨️ Imprimir factura</button>
+    </div>
+
+</div>
+{% endblock %}

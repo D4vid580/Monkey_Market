@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Monkey Market 🐵🤑{% endblock %}
+
+{% block nav %}
+    <a href="/">Monkey Market 🐒</a>
+    <div class="nav-link">
+        <a href="/nosotros">Nosotros 📲</a>
+        <a href="/colaboradores">Colaboradores</a>
+        <a href="/tienda">Tienda 🛒</a>
+        <a href="/login" class="sesion">Inicio Sesión</a>
+    </div>
+{% endblock %}
+
+{% block main %}
+
+    <!-- Bienvenida -->
+    <div class="hero">
+        <h1>¡Bienvenido a Monkey Market!</h1>
+        <p class="hero-sub">El mejor supermercado online de Paraguay</p>
+        <a href="/tienda" class="btn-hero">Ver productos →</a>
+    </div>
+
+    <!-- Por qué nosotros -->
+    <div class="seccion">
+        <h2>¿Por qué somos los mejores?</h2>
+        <div class="beneficios">
+            <div class="beneficio-card">
+                <span>📦</span>
+                <p>Variedad enorme de productos</p>
+            </div>
+            <div class="beneficio-card">
+                <span>💰</span>
+                <p>Bajos precios</p>
+            </div>
+            <div class="beneficio-card">
+                <span>🎉</span>
+                <p>Descuentos todos los fines de semana</p>
+            </div>
+            <div class="beneficio-card">
+                <span>🔒</span>
+                <p>Compras rápidas y seguras</p>
+            </div>
+            <div class="beneficio-card">
+                <span>🚚</span>
+                <p>Delivery a todo el país</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cómo funciona -->
+    <div class="seccion seccion-oscura">
+        <h2>¿Cómo funciona?</h2>
+        <div class="pasos">
+            <div class="paso">
+                <div class="paso-numero">1</div>
+                <h3>Registrate</h3>
+                <p>Creá tu cuenta gratis en menos de un minuto</p>
+            </div>
+            <div class="paso-linea"></div>
+            <div class="paso">
+                <div class="paso-numero">2</div>
+                <h3>Elegí tus productos</h3>
+                <p>Navegá por nuestra tienda y agregá lo que necesitás</p>
+            </div>
+            <div class="paso-linea"></div>
+            <div class="paso">
+                <div class="paso-numero">3</div>
+                <h3>Pagá</h3>
+                <p>Pagá de forma segura con tu método favorito</p>
+            </div>
+            <div class="paso-linea"></div>
+            <div class="paso">
+                <div class="paso-numero">4</div>
+                <h3>Recibí en casa</h3>
+                <p>Te lo llevamos a donde estés</p>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

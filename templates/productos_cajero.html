@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Ver y subir productos {% endblock %}
+
+{% block nav %}
+    <a href="/">Inicio</a>
+{% endblock  %}
+
+{% block main %}
+
+    <!-- Obtiene todos los 'flash' que hay en app y los guarda en la variable 'mensajes' -->
+    {% with mensajes=get_flashed_messages(with_categories=true) %} <!--el true quiere decir que tambien llame a las categorias ('succes','error', etc.) -->
+        {% for categorias,mensaje in mensajes %}
+            <div class="alerta-{{ categorias }}">{{mensaje}}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <a href="/cajero/subir_producto">Agregar Producto</a>
+
+    {% if productos %}
+        <div class="table">
+            <table>
+                <tr>
+                    <th>id</th>
+                    <th>categoria_id</th>
+                    <th>nombre</th>
+                    <th>precio</th>
+                    <th>stock</th>
+                    <th>imagen</th>
+                    <th>accion</th>
+                </tr>
+                {% for prod in productos %}
+                <tr>
+                    
+                        <td>{{prod.id}}</td>
+                        <td>{{prod.categoria_id}}</td>
+                        <td>{{prod.nombre}}</td>
+                        <td>{{prod.precio}}</td>
+                        <td>{{prod.stock}}</td>
+                        <td>{{prod.imagen}}</td>
+
+                        <!-- #Actualizar o eliminar (acciones) -->
+                        
+                        <td><a href="/cajero/actualizar/{{prod.id}}">Actualizar </a></td>
+                        <td><a href="/cajero/eliminar/{{prod.id}}">Eliminar </a></td>
+                {% endfor %}
+                </tr>
+            </table>
+        </div>
+    {% else %}
+        <h1>No hay productos</h1>
+    {% endif %}
+
+
+{% endblock %}

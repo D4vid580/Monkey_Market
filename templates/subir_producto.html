@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %} {{accion}} producto {% endblock %}
+
+{% block nav %}
+    <a href="/">Inicio</a>
+{% endblock  %}
+
+{% block main %}
+    <h1>{{accion}} Producto</h1>
+
+    <form method="POST" enctype="multipart/form-data" action="{% if producto %}/cajero/actualizar/{{producto.id}} {% else %} /cajero/subir_producto  {% endif %}">
+        <label>categoria_id:</label>
+        <select name="categoria_id">
+            {% for categoria in categorias %}
+                <option value="{{categoria.id}}">{{categoria.nombre}}</option>
+            {% endfor %}
+        </select>
+
+        <label>Nombre:</label>
+        <input type="Text" name="nombre" value="{{producto.nombre if producto else ''}}">
+
+        <label>Precio:</label>
+        <input type="number" name="precio" step="0.01" value="{{producto.precio if producto else ''}}"  >
+
+        <label>Stock:</label>
+        <input type="number" name="stock" value="{{producto.stock if producto else ''}}"  >
+
+        <label>Imagen:</label>
+        <input type="file" name="imagen" accept="imagen/*" >
+
+        {% if producto and producto.imagen %}
+            <img src="{{url_for('static',filename='img/'+ producto.imagen)}}" alt="imagen de {{producto.nombre}}">
+        {% endif %}
+
+        <button type="submit">{{accion}}</button>
+        <a href="/cajero">Cancelar</a>
+
+    </form>
+
+{% endblock %}
