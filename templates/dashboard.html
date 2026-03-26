@@ -1,0 +1,19 @@
+<!-- Solo agregás esto en tu HTML -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<canvas id="miGrafico"></canvas>
+
+<script>
+    // Solo cambian los datos, el resto es siempre igual
+    new Chart(document.getElementById('miGrafico'), {
+        type: 'bar',          // tipo de gráfico
+        data: {
+            labels: ['Enero', 'Febrero', 'Marzo'],  // eje X
+            datasets: [{
+                label: 'Ventas',
+                data: [10, 40, 15],                 // los números
+                backgroundColor: '#A32D2D'
+            }]
+        }
+    });
+</script>

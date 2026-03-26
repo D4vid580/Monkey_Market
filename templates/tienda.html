@@ -78,6 +78,7 @@
                         <p class="card-nombre">{{ prod.nombre }}</p>
                         <p class="card-precio">Gs. {{ prod.precio }}</p>
                         <p class="card-stock">Stock: {{ prod.stock }}</p>
+
                         {% if prod.stock > 0 %}
                             <form method="POST" action="/carrito/agregar/{{ prod.id }}">
                                 <input type="hidden" name="cantidad" value="1">
@@ -86,6 +87,7 @@
                         {% else %}
                             <button class="btn-sin-stock" disabled>Sin stock ❌</button>
                         {% endif %}
+                        
                     </div>
                 </div>
                 {% endfor %}

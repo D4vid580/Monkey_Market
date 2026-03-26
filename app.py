@@ -2,6 +2,7 @@ import os
 from werkzeug.utils import secure_filename 
 from flask import Flask,render_template,url_for,request,flash,session,redirect
 from database import *
+from flask_mail import Mail,Message
 
 app=Flask(__name__)
 app.secret_key='monkey_market_secret_key'
@@ -9,7 +10,14 @@ app.secret_key='monkey_market_secret_key'
 app.config['UPLOAD_FOLDER']='static/img'
 #Imagenes permitidas
 EXTENSIONES_PERMITIDAS={'png','jpg','jpeg'}
-
+#Mensaje automatico al email
+app.config['MAIL_SERVER']='smtp.gmail.com'
+app.config['MAIL_PORT']=587
+app.config['MAIL_USE_TLS']=True
+app.config['MAIL_USERNAME']='david14ledesma@gmail.com'
+app.config['MAIL_PASSWORD']='pchb mxbk dfvp ylkd'
+app.config['MAIL_DEFAULT_SENDER']='david14ledesma@gmail.com'
+mail=Mail(app)
 ################## CONECTAR DB Y CREAR LA TABLA ##################
 crear_tablas()
 
@@ -36,6 +44,7 @@ def login():
             session['id']=usuario['id']
             session['nombre']=usuario['nombre']
             session['rol']=usuario['rol']
+            session['correo']=usuario['correo']
             flash(f'Bienvenido/a {session['nombre']}','success')
             return redirect(url_for('tienda'))
         else:
@@ -255,8 +264,6 @@ def agregar_al_carrito(id_producto):
     return redirect(url_for('tienda'))
 
 @app.route('/carrito/eliminar/<int:id_producto>',methods=['POST'])
-
-
 def eliminar_carrito(id_producto):
     eliminar_del_carrito(id_producto)
     flash('Producto eliminado correctamente','success')
@@ -318,6 +325,7 @@ def pagar():
 
 
     vaciar_carrito(session['id'])
+    envio_factura(session['correo'],id_pago,carrito,total,direccion)
 
     flash('Pago realizado correctamente ✅', 'success')
     return redirect(url_for('factura', id_pago=id_pago))
@@ -335,6 +343,26 @@ def factura(id_pago):
         return redirect(url_for('tienda'))
 
     return render_template('factura.html', items=items, id_pago=id_pago)
+
+def envio_factura(correo_cliente,id_pago,items,total,direccion):
+    try:
+        msg=Message(
+            subject=f'Factura: {id_pago}',
+            recipients=[correo_cliente]
+        )
+        
+        msg.html=render_template('factura_email.html',id_pago=id_pago,items=items,total=total,direccion=direccion)
+        mail.send(msg)
+        
+    except Exception as error:
+        print(f'Error al enviar: {error}')
+
+@app.route('/admin/dashboard')
+def dashboard():
+    ventas=[10,15,20]
+    meses=['Enero','Febrero','Marzo']
+    return render_template('dashboard.html',ventas=ventas,meses=meses)
+
 
 if __name__=='__main__':
     app.run(debug=True)
