@@ -219,14 +219,14 @@ def eliminar_prod(id):
 @app.route('/tienda')
 def tienda():
     categoria_filtro = request.args.get('categoria', '')
-    orden            = request.args.get('orden', '')
+    orden=request.args.get('orden', '')
 
-    productos  = todos_productos()
+    productos=todos_productos()
     categorias = nombre_categorias()
 
     if categoria_filtro:
         productos = [p for p in productos if str(p['categoria_id']) == categoria_filtro]
-
+    
     if orden == 'menor':
         productos = sorted(productos, key=lambda p: p['precio'])
     elif orden == 'mayor':

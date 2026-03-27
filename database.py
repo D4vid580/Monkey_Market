@@ -416,16 +416,3 @@ def obtener_factura(id_pago):
     finally:
         if conexion:
             conexion.close()
-
-
-def odernar_produc_categorias():
-    try:
-        conexion=retornar_conexion()
-        categorias=conexion.execute(
-            'SELECT * FROM productos ORDER BY categoria_id',
-        ).fetchall()
-    except Exception as error:
-        print(f"{error}")
-    finally:
-        conexion.close()
-    return categorias
